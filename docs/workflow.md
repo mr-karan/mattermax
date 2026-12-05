@@ -110,14 +110,4 @@ An upgrade is one pull request: pin the new version, make every patch apply agai
 
 ## Command reference
 
-| Command | What it does | Script |
-| --- | --- | --- |
-| `just` | Lists all recipes | (built in) |
-| `just workspace` | Clones the mirror at the pinned tag into `work/src` and applies every patch as a commit | `create-workspace.sh` |
-| `just export` | Writes commits after `mattermax-base` to `patches/` and rewrites `series` | `export-patches.sh` |
-| `just check` | Checks `series` against the patch files and applies the whole series to a clean upstream tag | `check-patches.sh` |
-| `just branding-files` | Regenerates `branding/files.list` from `work/src` | `update-branding-files.sh` |
-| `just build` | Copies the workspace to `work/build`, brands it, builds, and packages with the settings overlay | `build-release.sh` |
-| `just ci` | Everything a pull request runs: check, workspace, build | (calls the above) |
-| `just tag` | Runs `check`, refuses with uncommitted changes, and tags `{version}-{revision}` locally | (inline) |
-| `just clean` | Deletes `work/src` and `work/build` only (the upstream cache in `work/upstream.git` stays) | (inline) |
+Run `just` to list every recipe with its description.
