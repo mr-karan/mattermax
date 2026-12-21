@@ -582,3 +582,18 @@ channel restrictions, file access policies and the protection of bookmarks
 managed by integrations are unchanged. There is no setting: bookmarks are on,
 as on a licensed server. Tests that expected the license error now expect the
 feature to work.
+
+### unlock-burn-on-read.patch
+
+2026-12-21. Burn-on-read messages (hidden until the recipient opens them, then
+deleted after a set time) work without a license. The Enterprise Advanced
+check in `FillInPostProps` (`server/channels/app/post.go`), the license check
+in `isBurnOnReadEnabled` (`webapp/channels/src/selectors/burn_on_read.ts`) and
+the upsell wrapper around the Posts > Burn-on-Read section of the System
+Console are removed, with the upsell strings. `ServiceSettings.EnableBurnOnRead`
+now defaults to false (upstream: true), so nothing changes on upgrade until an
+admin turns it on; self-deleting messages can conflict with retention rules.
+The `BurnOnRead` feature flag, the duration settings and the existing channel,
+bot and permission restrictions still apply. The expiry job already
+ran without a license. The Playwright specs no longer skip on an unlicensed
+server.
