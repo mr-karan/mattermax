@@ -597,3 +597,19 @@ The `BurnOnRead` feature flag, the duration settings and the existing channel,
 bot and permission restrictions still apply. The expiry job already
 ran without a license. The Playwright specs no longer skip on an unlicensed
 server.
+
+### thread-reply-broadcast.patch
+
+2026-12-21. A thread reply can also be sent to its channel, as in Slack. The
+reply box in the thread view has an "Also send to ~channel" checkbox ("Also
+send as a direct message" in DMs and group messages). When it is ticked the
+client sends `broadcast_to_channel`, and the server saves the reply and a copy
+in the channel as a root post in one transaction
+(`server/channels/app/thread_reply_broadcast.go`, `SaveMultiple` in
+`post_store.go`). The pair is linked in `Post.Props` (`broadcast_copy_id`,
+`broadcast_reply_id`, `broadcast_root_id`); clients cannot set these. The copy
+is a silent post, so mentions notify once, and slowmode counts the pair once.
+Editing or deleting either post changes the other, and deleting a thread's
+root deletes the channel copies of its replies. The web app shows "Replied to
+a thread" above the copy, linking to the thread; stock mobile apps show the
+copy as a normal message. No migration and no setting.

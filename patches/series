@@ -44,3 +44,4 @@ bot-post-overrides.patch
 enable-finished-features.patch
 unlock-channel-bookmarks.patch
 unlock-burn-on-read.patch
+thread-reply-broadcast.patch
