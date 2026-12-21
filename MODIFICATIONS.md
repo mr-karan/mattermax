@@ -568,3 +568,17 @@ message can repeat weekly) and `EnableShiftEscapeToMarkAllRead` (Shift+Esc marks
 every channel in the team as read). The code behind them is upstream's and
 unchanged. Each can still be turned off with its `MM_FEATUREFLAGS_*`
 environment variable. The flag defaults test now expects them on.
+
+### unlock-channel-bookmarks.patch
+
+2026-12-21. Channel bookmarks (the bar of links and files under the channel
+header) work without a license. The five `License() == nil` checks in
+`server/channels/api4/channel_bookmark.go` are removed,
+`getIsChannelBookmarksEnabled` in
+`webapp/channels/src/components/channel_bookmarks/utils.ts` no longer checks the
+license, and the bookmark permissions show in the System Console permission
+schemes (`permissions_tree.tsx`). Channel permissions, guest and archived
+channel restrictions, file access policies and the protection of bookmarks
+managed by integrations are unchanged. There is no setting: bookmarks are on,
+as on a licensed server. Tests that expected the license error now expect the
+feature to work.

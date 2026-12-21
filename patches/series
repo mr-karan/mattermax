@@ -42,3 +42,4 @@ fix-url-search.patch
 fix-dm-modal-group-search.patch
 bot-post-overrides.patch
 enable-finished-features.patch
+unlock-channel-bookmarks.patch
