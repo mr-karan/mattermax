@@ -557,3 +557,14 @@ posting with a personal access token, OAuth apps and plugins are still
 stripped, and `EnablePostUsernameOverride` / `EnablePostIconOverride` still
 decide whether the overrides are shown. The upstream test that expected a bot's
 overrides to be stripped now expects them to be kept.
+
+### enable-finished-features.patch
+
+2026-12-21. Three finished upstream features that ship turned off behind
+feature flags now default to on in `server/public/model/feature_flags.go`:
+`WysiwygEditor` (each user can pick "Rich text editing (Beta)" under Settings >
+Advanced; Markdown stays the default), `RecurringScheduledPosts` (a scheduled
+message can repeat weekly) and `EnableShiftEscapeToMarkAllRead` (Shift+Esc marks
+every channel in the team as read). The code behind them is upstream's and
+unchanged. Each can still be turned off with its `MM_FEATUREFLAGS_*`
+environment variable. The flag defaults test now expects them on.
